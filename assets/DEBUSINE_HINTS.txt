@@ -1,0 +1,4 @@
+SUITE=trixie
+BUILD_TYPE=dkms
+PACKAGE=pkg-<module-name>-dkms
+VERSION=<module-version>

@@ -1,0 +1,38 @@
+# =============================================================================
+# dkms-params.yml — dkms-pkg-skeletor Input Parameters
+# Fill in before running the skill. Copy to your working directory.
+# =============================================================================
+
+# Input mode: recipe | local | url
+# recipe — Yocto .bb file with inherit module
+# local  — local source tree containing dkms.conf / Kbuild / Kconfig
+# url    — upstream git URL
+input_mode: "recipe"
+
+# recipe mode
+recipe_path: ""          # /path/to/meta-qcom/recipes-*/driver/driver_6.6.bb
+
+# local mode
+local_path:  ""          # ./driver-source
+
+# url mode
+url:         ""          # https://github.com/org/driver.git
+
+# Module identity
+name:        ""          # e.g. audioreach-kernel | kgsl | video-iris
+version:     ""          # e.g. 6.6.52
+repo_url:    ""          # upstream git URL for the module source
+source_dir:  ""          # local path to checked-out module source
+
+# Output
+output_dir:  ""          # e.g. ./audioreach-kernel-debian-skeleton
+maintainer:  "Qualcomm Linux Team <linux-mainline@quicinc.com>"
+
+# Target suite
+suite: "trixie"
+
+# DKMS-specific overrides (leave blank to auto-detect)
+built_module_name:     ""   # e.g. snd-audioreach
+built_module_location: ""   # e.g. audioreach-driver/
+dest_module_location:  ""   # e.g. /updates/dkms
+build_exclusive_config: ""  # e.g. CONFIG_ARCH_QCOM

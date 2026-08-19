@@ -1,0 +1,4 @@
+interface:
+  display_name: "DKMS Pkg Skeletor"
+  short_description: "Generate DKMS Debian skeletons for OOT kernel modules"
+  default_prompt: "Generate a DKMS Debian skeleton for this kernel module"
