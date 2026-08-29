@@ -4,6 +4,51 @@ All notable changes to the `dkms-pkg-skeletor` skill are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/), and the skill
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — 2026-08-30
+
+### Added
+
+- **`validate-dkms-target.sh`** — on-target DKMS validation script generated
+  alongside every skeleton. Runs 12 ordered checks: architecture guard, kernel
+  build tree, toolchain, `dpkg -i`, source tree layout, `dkms.conf`
+  `PACKAGE_VERSION` substitution, `dkms build`, `dkms install`, `modinfo` +
+  `vermagic` match, blacklist/conflict policy, `modprobe <module>` live load,
+  `/proc/modules` live check, and graceful `modprobe -r` + `dpkg -r` removal.
+  Produces a colour-coded PASS/FAIL/WARN summary.
+
+- **`references/dkms-target-validation.md`** — new reference covering: why
+  on-target validation is necessary for DKMS packages, all 12 check descriptions
+  with failure causes and fixes, `vermagic` mismatch diagnosis, `BUILD_EXCLUSIVE_CONFIG`
+  guard debugging, ADB/SSH transfer instructions, and summary interpretation guide.
+
+### Changed
+
+- **`SKILL.md`**: Added **On-target validation** section documenting the 12-check
+  table, usage (`scp` / `adb push`), key failure signals (`vermagic` mismatch,
+  `dkms build` failure, `#MODULE_VERSION#` not substituted), and how to regenerate
+  the script. Updated **Required generated files** table to include
+  `validate-dkms-target.sh` and `build.sh`. Updated `debian/control` note:
+  `Architecture: arm64` (not `all`). Added `debian/postrm` and `debian/dkms-Makefile`
+  to required files table. Extended **Recipe parsing** section to document
+  `file://blacklist-*.conf.*` → `modprobe.d` inference.
+
+- **`references/dkms-conf-guide.md`**: Corrected `PACKAGE_VERSION` description —
+  skeleton always uses `"#MODULE_VERSION#"`; `dh_dkms -V` substitutes at build time.
+  Added explicit `DEST_MODULE_LOCATION[0]="/updates/dkms"` rule with rationale
+  (`/updates/` has higher `depmod` priority than `/extra/`). Expanded `MAKE[0]`
+  pattern: documented why `$(pwd)` must not be used (DKMS changes directory before
+  invoking `MAKE[0]`); added `VIDEO_ROOT` pass-through. Added full iris-vpu example
+  alongside the existing audioreach example.
+
+- **`SKILL.md` validation checklist**: Added `bash -n` checks for `postinst`,
+  `prerm`, `postrm`. Corrected `MAKE[0]` checklist item to reference
+  `${dkms_tree}/${PACKAGE_NAME}-${PACKAGE_VERSION}` path and all three kernel vars.
+  Added `DEST_MODULE_LOCATION[0]="/updates/dkms"` as an explicit checklist item.
+
+All notable changes to the `dkms-pkg-skeletor` skill are documented here.
+Format follows [Keep a Changelog](https://keepachangelog.com/), and the skill
+uses [Semantic Versioning](https://semver.org/).
+
 ## [1.2.0] — 2026-08-09
 
 ### Added
